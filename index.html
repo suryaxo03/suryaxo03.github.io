@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surya — Portfolio</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <!-- Your Custom Styles -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">Surya<span>.</span></a>
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item ms-2">
+            <a class="nav-link nav-cta" href="#contact">Hire Me</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-orb"></div>
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: Text Content -->
+        <div class="col-lg-7">
+          <p class="hero-eyebrow">Available for work</p>
+          <h1 class="hero-name">
+            Hello, I'm<br/>
+            <span class="accent">Suryaprakash Sivakumar</span>
+          </h1>
+          <p class="hero-role">Aspiring AI Engineer</p>
+          <p class="hero-desc">
+            I craft intuitive, performant AI models from concept to deployment.
+            Passionate about clean code, SOTA research, and turning ideas into reality.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#projects" class="btn-primary-custom">
+              View My Work <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-ghost">
+              Let's Talk <i class="bi bi-chat-dots"></i>
+            </a>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">1+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div>
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Projects Done</div>
+            </div>
+            <div>
+              <div class="stat-num">5+</div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Profile Photo -->
+        <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end">
+          <div class="hero-avatar">
+            <!-- TODO: Replace with your photo -->
+            <!-- <img src="assets/images/profile.jpg" alt="Your Name"> -->
+            <div class="avatar-placeholder">
+              <i class="bi bi-person-circle"></i>
+              <span>Your Photo Here</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: Photo -->
+        <div class="col-lg-5 fade-up">
+          <div class="about-img-wrap">
+            <div class="about-img-box">
+              <!-- TODO: Replace with your photo -->
+              <!-- <img src="assets/images/about.jpg" alt="About Me"> -->
+              <div class="avatar-placeholder">
+                <i class="bi bi-image"></i>
+                <span>About Photo</span>
+              </div>
+            </div>
+            <div class="about-badge">
+              <span>3+</span>
+              Years of<br/>Experience
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="col-lg-7 fade-up fade-up-delay-1">
+          <div class="section-label">About Me</div>
+          <h2 class="about-heading">
+            Turning ideas into<br/>
+            <span class="accent">elegant solutions</span>
+          </h2>
+          <p class="about-body">
+            I'm a passionate developer based in [Your City], specializing in building
+            exceptional digital experiences. With a strong foundation in both frontend
+            and backend technologies, I bring designs to life with clean, efficient code.
+          </p>
+          <p class="about-body">
+            When I'm not coding, you'll find me exploring new technologies, contributing
+            to open-source projects, or enjoying [your hobby].
+          </p>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-key">Name</span>
+              <span class="info-val">Your Full Name</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">Location</span>
+              <span class="info-val">Your City, Country</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">Email</span>
+              <span class="info-val">you@email.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">Availability</span>
+              <span class="info-val available">Open to Work ✓</span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <a href="assets/resume.pdf" class="btn-primary-custom" download>
+              <i class="bi bi-download"></i> Download Resume
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SKILLS SECTION
+  ============================================================ -->
+  <section id="skills">
+    <div class="container">
+
+      <!-- Section Header -->
+      <div class="row justify-content-center text-center mb-5 fade-up">
+        <div class="col-lg-6">
+          <div class="section-label">What I Do</div>
+          <h2 class="section-heading">My Skills &amp; Expertise</h2>
+          <p class="section-sub mx-auto">
+            A collection of technologies I've worked with and the areas where I deliver the most value.
+          </p>
+        </div>
+      </div>
+
+      <!-- Skill Cards Grid -->
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-window"></i></div>
+            <h4>Frontend Development</h4>
+            <p>Building responsive, accessible, and performant user interfaces that delight users.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-up fade-up-delay-1">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-server"></i></div>
+            <h4>Backend Development</h4>
+            <p>Designing scalable APIs and server-side logic that powers robust applications.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Express</span>
+              <span class="skill-tag">REST APIs</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-up fade-up-delay-2">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-palette"></i></div>
+            <h4>UI/UX Design</h4>
+            <p>Crafting intuitive interfaces with a focus on user experience and visual aesthetics.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">Wireframing</span>
+              <span class="skill-tag">Prototyping</span>
+              <span class="skill-tag">Design Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-database"></i></div>
+            <h4>Databases</h4>
+            <p>Managing and optimizing data storage solutions for both relational and NoSQL needs.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag">MongoDB</span>
+              <span class="skill-tag">Firebase</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-up fade-up-delay-1">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-git"></i></div>
+            <h4>Dev Tools & DevOps</h4>
+            <p>Streamlining workflows with modern tooling and deployment pipelines.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">CI/CD</span>
+              <span class="skill-tag">Linux</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-up fade-up-delay-2">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="bi bi-phone"></i></div>
+            <h4>Mobile Development</h4>
+            <p>Creating cross-platform mobile experiences with modern frameworks.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">React Native</span>
+              <span class="skill-tag">Flutter</span>
+              <span class="skill-tag">PWA</span>
+              <span class="skill-tag">Responsive Design</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROJECTS SECTION
+  ============================================================ -->
+  <section id="projects">
+    <div class="container">
+
+      <!-- Section Header -->
+      <div class="row justify-content-between align-items-end mb-5 fade-up">
+        <div class="col-lg-6">
+          <div class="section-label">Portfolio</div>
+          <h2 class="section-heading">Featured Projects</h2>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+          <p class="section-sub">
+            A selection of my recent work. Each project reflects my approach to design and engineering.
+          </p>
+        </div>
+      </div>
+
+      <!-- Project Cards -->
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4 fade-up">
+          <div class="project-card">
+            <div class="project-img project-img-1">
+              <i class="bi bi-cart3"></i>
+            </div>
+            <div class="project-body">
+              <p class="project-number">Project 01</p>
+              <h3 class="project-title">E-Commerce Platform</h3>
+              <p class="project-desc">
+                A full-featured online store with cart functionality, payment integration,
+                and an admin dashboard for inventory management.
+              </p>
+              <div class="project-footer">
+                <div class="project-stack">
+                  <span class="stack-tag">React</span>
+                  <span class="stack-tag">Node.js</span>
+                  <span class="stack-tag">MongoDB</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="project-link" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
+                  <a href="#" class="project-link" title="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-up fade-up-delay-1">
+          <div class="project-card">
+            <div class="project-img project-img-2">
+              <i class="bi bi-kanban"></i>
+            </div>
+            <div class="project-body">
+              <p class="project-number">Project 02</p>
+              <h3 class="project-title">Task Manager App</h3>
+              <p class="project-desc">
+                A collaborative project management tool with real-time updates,
+                drag-and-drop boards, and team collaboration features.
+              </p>
+              <div class="project-footer">
+                <div class="project-stack">
+                  <span class="stack-tag">Vue.js</span>
+                  <span class="stack-tag">Firebase</span>
+                  <span class="stack-tag">Tailwind</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="project-link" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
+                  <a href="#" class="project-link" title="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-up fade-up-delay-2">
+          <div class="project-card">
+            <div class="project-img project-img-3">
+              <i class="bi bi-bar-chart-line"></i>
+            </div>
+            <div class="project-body">
+              <p class="project-number">Project 03</p>
+              <h3 class="project-title">Analytics Dashboard</h3>
+              <p class="project-desc">
+                An interactive data visualization dashboard that transforms complex
+                datasets into clear, actionable insights for stakeholders.
+              </p>
+              <div class="project-footer">
+                <div class="project-stack">
+                  <span class="stack-tag">Python</span>
+                  <span class="stack-tag">Django</span>
+                  <span class="stack-tag">Chart.js</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="project-link" title="Live Demo"><i class="bi bi-box-arrow-up-right"></i></a>
+                  <a href="#" class="project-link" title="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper fade-up">
+        <div class="row g-5">
+
+          <!-- Left: Info & Socials -->
+          <div class="col-lg-5">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="contact-heading">
+              Let's work<br/><span class="accent">together</span>
+            </h2>
+            <p class="contact-sub">
+              Have a project in mind or just want to say hello? I'd love to hear from you.
+              Fill out the form and I'll get back to you within 24 hours.
+            </p>
+
+            <div class="d-flex flex-column gap-3">
+              <div class="contact-info-item">
+                <i class="bi bi-envelope-fill"></i>
+                you@email.com
+              </div>
+              <div class="contact-info-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                Your City, Country
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://github.com/yourusername" class="social-btn" target="_blank">
+                <i class="bi bi-github"></i> GitHub
+              </a>
+              <a href="https://linkedin.com/in/yourprofile" class="social-btn" target="_blank">
+                <i class="bi bi-linkedin"></i> LinkedIn
+              </a>
+              <a href="https://twitter.com/yourhandle" class="social-btn" target="_blank">
+                <i class="bi bi-twitter-x"></i> Twitter
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Contact Form -->
+          <div class="col-lg-7">
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label">First Name</label>
+                  <input type="text" class="form-control" placeholder="John" required/>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label">Last Name</label>
+                  <input type="text" class="form-control" placeholder="Doe" required/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" placeholder="john@example.com" required/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Subject</label>
+                  <input type="text" class="form-control" placeholder="Project Inquiry"/>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" placeholder="Tell me about your project..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" id="submitBtn" class="btn-primary-custom w-100 justify-content-center">
+                    Send Message <i class="bi bi-send-fill"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <p class="footer-text">
+        Designed & Built by <span class="accent">Your Name</span> &nbsp;·&nbsp;
+        © <span id="year"></span> &nbsp;·&nbsp;
+        Made with <span class="accent">♥</span> and lots of coffee
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Your Custom Scripts -->
+  <script src="script.js"></script>
+
+</body>
+</html>

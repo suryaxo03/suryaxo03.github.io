@@ -1,0 +1,917 @@
+/* ================================================================
+   PORTFOLIO — style.css
+   Author: Your Name
+   Description: All custom styles for the portfolio site.
+                Bootstrap is loaded before this file, so any rules
+                here will override Bootstrap defaults where needed.
+
+   TABLE OF CONTENTS
+   -----------------
+   1.  CSS Variables (Design Tokens)
+   2.  Reset & Base
+   3.  Noise Texture Overlay
+   4.  Reusable Utilities
+   5.  Navbar
+   6.  Buttons
+   7.  Hero Section
+   8.  About Section
+   9.  Skills Section
+   10. Projects Section
+   11. Contact Section
+   12. Footer
+   13. Scroll Animations
+   14. Responsive (Media Queries)
+================================================================ */
+
+
+/* ================================================================
+   1. CSS VARIABLES (Design Tokens)
+   — Change these to retheme the entire site instantly
+================================================================ */
+:root {
+  --bg:           #0c0c0f;        /* Main background */
+  --bg-2:         #131318;        /* Alternate section background */
+  --bg-card:      #1a1a22;        /* Card background */
+  --accent:       #e8ff47;        /* Primary accent (yellow-green) */
+  --accent-dim:   rgba(232, 255, 71, 0.12);  /* Subtle accent fill */
+  --text:         #f0f0f0;        /* Primary text */
+  --text-muted:   #7a7a8c;        /* Secondary / muted text */
+  --border:       rgba(255, 255, 255, 0.07); /* Subtle borders */
+  --font-head:    'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --radius:       12px;
+  --transition:   0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+
+/* ================================================================
+   2. RESET & BASE
+================================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Accent colour utility — used on spans throughout the HTML */
+.accent {
+  color: var(--accent);
+}
+
+
+/* ================================================================
+   3. NOISE TEXTURE OVERLAY
+   — Adds subtle grain over the entire page for depth
+================================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+
+/* ================================================================
+   4. REUSABLE UTILITIES
+================================================================ */
+
+/* Pill label that appears above section headings */
+.section-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(232, 255, 71, 0.25);
+  padding: 4px 14px;
+  border-radius: 100px;
+  margin-bottom: 1.4rem;
+}
+
+/* Large section heading used in Skills, Projects, etc. */
+.section-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+/* Subtitle paragraph under section headings */
+.section-sub {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  max-width: 480px;
+  line-height: 1.8;
+}
+
+/* Shared avatar placeholder (used while real photo is not added) */
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text-muted);
+}
+
+.avatar-placeholder i    { font-size: 4rem; opacity: 0.3; }
+.avatar-placeholder span { font-size: 0.8rem; letter-spacing: 0.1em; opacity: 0.4; }
+
+
+/* ================================================================
+   5. NAVBAR
+================================================================ */
+.navbar {
+  background: rgba(12, 12, 15, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.navbar-brand span {
+  color: var(--accent);
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--text-muted) !important;
+  padding: 0.4rem 1rem !important;
+  border-radius: 6px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--text) !important;
+  background: var(--border);
+}
+
+/* "Hire Me" filled button in the navbar */
+.nav-cta {
+  background: var(--accent) !important;
+  color: #0c0c0f !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+.nav-cta:hover {
+  background: #d4eb3a !important;
+  color: #0c0c0f !important;
+}
+
+.navbar-toggler {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Active nav link highlight — applied by script.js on scroll */
+.nav-link.active-link {
+  color: var(--text) !important;
+}
+
+
+/* ================================================================
+   6. BUTTONS
+================================================================ */
+
+/* Solid accent button — primary CTA */
+.btn-primary-custom {
+  background: var(--accent);
+  color: #0c0c0f;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 14px 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary-custom:hover {
+  background: #d4eb3a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(232, 255, 71, 0.25);
+  color: #0c0c0f;
+}
+
+/* Ghost / outlined button — secondary CTA */
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+  color: var(--text);
+}
+
+
+/* ================================================================
+   7. HERO SECTION
+================================================================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 6rem 0 4rem;
+  overflow: hidden;
+}
+
+/* Background grid lines */
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Glowing radial orb behind the hero content */
+.hero-orb {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 255, 71, 0.08) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: orb-pulse 6s ease-in-out infinite;
+}
+
+@keyframes orb-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 0.6; }
+  50%       { transform: translate(-50%, -50%) scale(1.15); opacity: 1;   }
+}
+
+/* "Available for work" line above the name */
+.hero-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-name {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-role {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+
+/* Stats row at the bottom of the hero text column */
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* Profile photo box */
+.hero-avatar {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1.1;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Subtle gradient at the bottom of the photo box */
+.hero-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(transparent, rgba(12, 12, 15, 0.6));
+  pointer-events: none;
+}
+
+
+/* ================================================================
+   8. ABOUT SECTION
+================================================================ */
+#about {
+  padding: 7rem 0;
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-heading {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.about-body {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+/* 2-column grid for the quick-info items (name, location, etc.) */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-key {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.info-val {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* "Open to Work" label gets the accent colour */
+.info-val.available {
+  color: var(--accent);
+}
+
+/* Photo column wrapper — needed to position the badge */
+.about-img-wrap {
+  position: relative;
+}
+
+.about-img-box {
+  width: 100%;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Years of experience badge overlapping the photo */
+.about-badge {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1rem;
+  background: var(--accent);
+  color: #0c0c0f;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 14px 20px;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 8px 24px rgba(232, 255, 71, 0.3);
+}
+
+.about-badge span {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+
+/* ================================================================
+   9. SKILLS SECTION
+================================================================ */
+#skills {
+  padding: 7rem 0;
+}
+
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  height: 100%;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.skill-card:hover {
+  border-color: rgba(232, 255, 71, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Icon square at the top of each skill card */
+.skill-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(232, 255, 71, 0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.skill-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.skill-card p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Flex row of technology tags */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+
+/* ================================================================
+   10. PROJECTS SECTION
+================================================================ */
+#projects {
+  padding: 7rem 0;
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  border-color: rgba(232, 255, 71, 0.25);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Coloured banner / thumbnail area at the top of each card */
+.project-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Gradient overlay on the banner */
+.project-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.4));
+}
+
+/* Unique gradient per project — change to screenshot images later */
+.project-img-1 { background: linear-gradient(135deg, #0c1445, #1a3a6b, #0e5a8a); }
+.project-img-2 { background: linear-gradient(135deg, #1a0c45, #3a1a6b, #5a0e8a); }
+.project-img-3 { background: linear-gradient(135deg, #0c2a1a, #1a6b3a, #0e8a5a); }
+
+/* Card content area below the banner */
+.project-body {
+  padding: 1.6rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-number {
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.project-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+
+.project-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 1.4rem;
+}
+
+/* Footer row: tech stack tags + icon links */
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-stack {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Accent-coloured tech tags (different from the muted skill-tags) */
+.stack-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: rgba(232, 255, 71, 0.08);
+  border: 1px solid rgba(232, 255, 71, 0.18);
+  color: var(--accent);
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+}
+
+/* Square icon buttons for demo / GitHub links */
+.project-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.project-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0c0c0f;
+}
+
+
+/* ================================================================
+   11. CONTACT SECTION
+================================================================ */
+#contact {
+  padding: 7rem 0;
+}
+
+/* Card wrapper with decorative glow in corner */
+.contact-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(232, 255, 71, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.contact-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.8rem;
+}
+
+.contact-sub {
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  font-size: 0.97rem;
+}
+
+/* Email / location info rows */
+.contact-info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  width: fit-content;
+}
+
+.contact-info-item i {
+  color: var(--accent);
+}
+
+/* Row of social platform buttons */
+.contact-socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.social-btn:hover {
+  border-color: rgba(232, 255, 71, 0.3);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.social-btn i {
+  font-size: 1.1rem;
+}
+
+/* Bootstrap form overrides — dark theme */
+.form-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.form-control {
+  background: var(--bg-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  transition: border-color var(--transition), box-shadow var(--transition) !important;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px rgba(232, 255, 71, 0.15) !important;
+  border-color: rgba(232, 255, 71, 0.4) !important;
+  outline: none !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted) !important;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 130px;
+}
+
+
+/* ================================================================
+   12. FOOTER
+================================================================ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+
+/* ================================================================
+   13. SCROLL ANIMATIONS
+   — Elements start invisible and slide up when they enter the
+     viewport. The .visible class is added by script.js via
+     IntersectionObserver.
+================================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays for sibling elements in the same row */
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+
+
+/* ================================================================
+   14. RESPONSIVE (Media Queries)
+================================================================ */
+@media (max-width: 991px) {
+  /* Give the about photo badge room on smaller screens */
+  .about-img-wrap {
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-stats {
+    gap: 1.5rem;
+  }
+
+  .contact-wrapper {
+    padding: 2rem 1.5rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-avatar {
+    max-width: 280px;
+    margin: 0 auto 2rem;
+  }
+
+  .about-badge {
+    right: 0.5rem;
+  }
+}
